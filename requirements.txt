@@ -1,0 +1,38 @@
+# CUDA runtime for every script under driverom/.
+# Tested with Python 3.12, CUDA 12.9, torch 2.8.0.
+#
+# Install the CUDA wheels first, then the rest, then the repo itself
+# (editable install replaces setting PYTHONPATH):
+#
+#   pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu129
+#   pip install -r requirements-cuda.txt
+#   pip install -e . --no-deps
+#
+# Install torch before flash-attn. If no matching wheel is published, build it
+# against the torch just installed:
+#   pip install flash-attn==2.7.4.post1 --no-build-isolation
+
+--extra-index-url https://download.pytorch.org/whl/cu129
+
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+transformers==4.57.6
+imageio==2.36.0
+imageio-ffmpeg==0.5.1
+safetensors==0.8.0
+einops==0.6.1
+sentencepiece==0.2.0
+protobuf==6.33.5
+ftfy==6.3.1
+pandas==2.2.3
+pyarrow==20.0.0
+numpy==2.5.0
+pillow==11.3.0
+tqdm==4.67.3
+typing_extensions==4.15.0
+modelscope==1.36.1
+accelerate==1.14.0
+deepspeed==0.14.4
+peft==0.18.1
+flash-attn==2.7.4.post1
