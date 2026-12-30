@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driverom"
+version = "1.0.0"
+description = "DriveROM: camera-conditioned driving video generation on Wan2.2-TI2V-5B"
+authors = [{name = "Jiaxin Wei"}]
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "torchvision",
+    "torchaudio",
+    "transformers>=4.46",
+    "imageio",
+    "imageio-ffmpeg",
+    "safetensors",
+    "einops",
+    "sentencepiece",
+    "protobuf",
+    "ftfy",
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "pillow",
+    "tqdm",
+    "typing_extensions",
+    "modelscope",
+    "accelerate",
+    "deepspeed",
+    "peft",
+    "flash-attn>=2.7.4",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["diffsynth*", "driverom*"]
+
+[tool.setuptools]
+include-package-data = true
