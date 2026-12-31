@@ -3,7 +3,7 @@
 <h3 align="center">Jiaxin Wei, Jiancheng Wang, Xiong Wei, Boni Hu, Haoming Huang, Dongzhuo Wang, Wei Bi, Kaixuan Wang and Xiaozhi Chen</h3>
 
 <h3 align="center">
-  <a href="">Paper</a> | <a href="">Video</a> | <a href="">Project Page</a> | <a href="">Model</a>
+  <a href="https://arxiv.org/abs/2612.48156">Paper</a> | <a href="https://youtu.be/_lkEG_uyf38">Video</a> | <a href="https://zyt-aim.github.io/DriveROM.github.io/">Project Page</a> | <a href="https://huggingface.co/collections/ZYT-AI/driverom">Model</a>
 </h3>
 
 <p align="center">
@@ -17,7 +17,8 @@
 Abstract: *Closed-loop simulation requires timely visual feedback for planned maneuvers, whereas a recorded driving log can only provide a specific viewpoint. Therefore, we study log-conditioned driving video generation as a rendering component. Given an initial frame, a posed log video, and a query trajectory, a model should be able to autoregressively generate the recorded place from the requested viewpoints. Most existing video generators either imagine a plausible scene, or re-render a source video from explicitly reconstructed geometry. In this work, we present DriveROM, which treats the recording as fixed, read-only memory. Camera pose signals enter the generator at two scales, with absolute extrinsics and relative ego-motion increments canonicalized to a shared coordinate frame. Asymmetric attention preserves one-way information flow from the log to the target frames, and the same asymmetry carries over to a key--value cache for a 4-step frame-wise autoregressive rollout. Extensive experiments on real driving videos demonstrate that DriveROM achieves the best PSNR and trajectory accuracy among the evaluated methods while remaining competitive in perceptual quality. Our quantitative protocol measures the same-scene trajectory continuation, complemented by qualitative trajectory queries that diverge from the recorded path.*
 
 ## News
-- **[2026-12-xx]**: Released the paper and the code of DriveROM.
+- **Coming Soon:** Release model weights for comparison branches.
+- **[2026-12-31]**: Released the paper and the code of DriveROM.
 
 ## Setup
 
@@ -32,8 +33,7 @@ pip install -e . --no-deps
 Download [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B) and point `MODEL` in the inference script at that directory. Inference needs the DiT shards, `models_t5_umt5-xxl-enc-bf16.pth`, `Wan2.2_VAE.pth`, and `google/umt5-xxl/`.
 
 ## Inference
-
-Use the 4-step autoregressive model from stage3. Note that stage1 is the bidirectional teacher (50 steps) and is the slower alternative.
+Download the DiT model weights [here](https://huggingface.co/collections/ZYT-AI/driverom). Use the 4-step autoregressive model from stage3. Note that stage1 is the bidirectional teacher (50 steps) and is the slower alternative.
 
 Edit `CHECKPOINT` and `MODEL` at the top of the inference script. Example clips are in `examples/`, where `seg001` is the context clip and `seg002` is the clip to generate.
 
@@ -111,11 +111,31 @@ bash driverom/stage3/train.sh
 Stage1 trains the bidirectional teacher. Stage2 is autoregressive teacher forcing, initialized from the stage1 checkpoint. Stage3 is 4-step asymmetric distribution matching, where the student is initialized from stage2, and the teacher and critic are initialized from stage1.
 
 ## Citation
+If you find our work useful, please cite us:
 
 ```bibtex
 @misc{wei2026driverom,
-  title={DriveROM},
-  author={Wei, Jiaxin},
-  year={2026}
+        title={DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory}, 
+        author={Jiaxin Wei and Jiancheng Wang and Xiong Wei and Boni Hu and Haoming Huang and Dongzhuo Wang and Wei Bi and Kaixuan Wang and Xiaozhi Chen},
+        year={2026},
+        eprint={2612.48156},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2612.48156}, 
 }
 ```
+
+## License
+
+The original DriveROM code is licensed under the [Apache License 2.0](./LICENSE). Third-party components and model weights remain subject to their respective licenses.
+
+## Acknowledgements
+
+This work was conducted during an internship at ZYT.
+
+We thank the authors and contributors of the following open-source projects for making their work available to the community.
+
+- [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio) for the diffusion training and inference framework.
+- [Wan2.2](https://github.com/Wan-Video/Wan2.2) for the underlying video generation model.
+- [ReCamMaster](https://github.com/KlingAIResearch/ReCamMaster) for its camera-controlled generative rendering approach.
+- [HyDRA](https://github.com/H-EmbodVis/HyDRA) for its work on hybrid memory in video world models.
